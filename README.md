@@ -1,70 +1,71 @@
-# Getting Started with Create React App
+# Reddit Gallery — Subreddit Image Explorer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive React web application for exploring image posts from curated photography communities or any custom subreddit in a clean lightbox viewer.
 
-## Available Scripts
+**Live Demo:** [https://abitnav.github.io/RedditReact/](https://abitnav.github.io/RedditReact/)
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Custom Subreddit Search:** Enter any subreddit name (handles `pics`, `r/pics`, or full Reddit URLs) and switch between **Hot**, **Top**, and **New** listings.
+- **Quick Preset Pills:** One-click switching across curated communities (`r/pics`, `r/earthporn`, `r/spaceporn`, `r/aww`, `r/wallpapers`, `r/Cats`, `r/OldSchoolCool`, `r/astrophotography`).
+- **Interactive Lightbox Modal:** Click any gallery card to inspect the full image with keyboard navigation (`←` / `→` / `Esc`), upvote & comment stats, full-size link, and direct link to the Reddit thread.
+- **Loading Skeletons & Graceful Error Handling:** Displays animated placeholder cards while loading and clear recovery actions (**Try Again** and direct Reddit link) when Reddit rate-limits or blocks cross-origin (CORS) requests.
+- **Responsive Grid Layout:** Adapts cleanly across mobile, tablet, and desktop viewports with lazy-loaded thumbnails.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **React 17** (Create React App / `react-scripts`)
+- **React Bootstrap 2** & **Bootstrap 5**
+- **Font Awesome** (`@fortawesome/react-fontawesome`)
+- **Reddit Public JSON API** (`https://www.reddit.com/r/<subreddit>/<sort>.json?raw_json=1`)
+- **GitHub Pages** (`gh-pages`)
 
-### `npm test`
+## Project Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```text
+public/
+  index.html              # App metadata & root mount
+  manifest.json           # Web app manifest branding
+src/
+  App.js                  # Main gallery state, fetching, error/empty/grid views
+  App.css                 # Dark gallery theme, skeleton shimmer, lightbox styles
+  App.test.js             # React Testing Library unit tests
+  index.js                # Entry point (Bootstrap CSS + React mount)
+  components/
+    SubredditBar.js       # Subreddit search input, sort controls & preset pills
+    GalleryCard.js        # Accessible image card with post metadata
+    GallerySkeleton.js    # Loading spinner banner & skeleton grid
+    LightboxModal.js      # Full-size image viewer with keyboard navigation
+  utils/
+    reddit.js             # Subreddit sanitization, Reddit JSON fetcher & formatters
+```
 
-### `npm run build`
+## Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Node.js 18+ and npm
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Run Locally
 
-### `npm run eject`
+```bash
+git clone https://github.com/aBITnav/RedditReact.git
+cd RedditReact
+npm install
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Available Scripts
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| Command | Description |
+| --- | --- |
+| `npm start` | Runs the app in development mode with live reload |
+| `npm test` | Runs the Jest + React Testing Library test suite |
+| `npm run build` | Builds the optimized production bundle to `build/` |
+| `npm run deploy` | Builds and deploys the `build/` output to GitHub Pages |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## License
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is licensed under the [MIT License](LICENSE).
